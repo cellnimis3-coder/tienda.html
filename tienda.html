@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copias & Mas - Tienda e Impresiones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .product-card { transition: all 0.2s; border: 1px solid #e2e8f0; }
+        .product-card:hover { border-color: #3b82f6; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 pb-20">
+
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8 pt-6">
+            <h1 class="text-3xl font-extrabold text-gray-900">Copias & Mas</h1>
+            <p class="text-blue-600 font-medium">10 de Agosto y Corea</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm p-6 mb-6 border border-slate-100">
+            <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <span class="bg-blue-100 p-2 rounded-lg">🖨️</span> Enviar Impresiones
+            </h2>
+            <div id="mainInterface">
+                <input type="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx,image/*">
+                <label id="dropZone" for="fileInput" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer bg-slate-50 hover:bg-slate-100 border-slate-200">
+                    <p id="uploadText" class="text-sm text-gray-600 font-medium">Toca aquí para subir PDF o Word</p>
+                </label>
+                <button id="btnPrint" disabled class="w-full mt-4 h-14 rounded-xl font-bold text-white bg-slate-300 transition-all shadow-md">
+                    Enviar a Impresora
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm p-6 border border-slate-100">
+            <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <span class="bg-yellow-100 p-2 rounded-lg">🛒</span> Suministros y Accesorios
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="listaProductos">
+                <div class="product-card p-4 rounded-2xl flex items-center justify-between" data-name="Cargador Celular" data-price="10.00">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🔌</span>
+                        <div>
+                            <p class="font-bold text-gray-800 text-sm">Cargador Celular</p>
+                            <p class="text-blue-600 font-bold text-xs">$10.00</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('cargador', -1)" class="w-8 h-8 rounded-full bg-slate-100 font-bold">-</button>
+                        <span id="qty-cargador" class="w-4 text-center font-bold">0</span>
+                        <button onclick="changeQty('cargador', 1)" class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold">+</button>
+                    </div>
+                </div>
+
+                <div class="product-card p-4 rounded-2xl flex items-center justify-between" data-name="Esfero Azul/Negro" data-price="0.50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🖋️</span>
+                        <div>
+                            <p class="font-bold text-gray-800 text-sm">Esfero Azul/Negro</p>
+                            <p class="text-blue-600 font-bold text-xs">$0.50</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('esfero', -1)" class="w-8 h-8 rounded-full bg-slate-100 font-bold">-</button>
+                        <span id="qty-esfero" class="w-4 text-center font-bold">0</span>
+                        <button onclick="changeQty('esfero', 1)" class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold">+</button>
+                    </div>
+                </div>
+
+                <div class="product-card p-4 rounded-2xl flex items-center justify-between" data-name="Sobre Manila" data-price="0.25">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">📂</span>
+                        <div>
+                            <p class="font-bold text-gray-800 text-sm">Sobre Manila</p>
+                            <p class="text-blue-600 font-bold text-xs">$0.25</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('sobre', -1)" class="w-8 h-8 rounded-full bg-slate-100 font-bold">-</button>
+                        <span id="qty-sobre" class="w-4 text-center font-bold">0</span>
+                        <button onclick="changeQty('sobre', 1)" class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold">+</button>
+                    </div>
+                </div>
+
+                <div class="product-card p-4 rounded-2xl flex items-center justify-between" data-name="Carpeta de Cartón" data-price="0.50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">📁</span>
+                        <div>
+                            <p class="font-bold text-gray-800 text-sm">Carpeta de Cartón</p>
+                            <p class="text-blue-600 font-bold text-xs">$0.50</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeQty('carpeta', -1)" class="w-8 h-8 rounded-full bg-slate-100 font-bold">-</button>
+                        <span id="qty-carpeta" class="w-4 text-center font-bold">0</span>
+                        <button onclick="changeQty('carpeta', 1)" class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cartSummary" class="mt-8 border-t pt-6">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-600 font-medium">Total de compra:</span>
+                    <span id="totalPrice" class="text-2xl font-extrabold text-gray-900">$0.00</span>
+                </div>
+                <button onclick="sendOrder()" id="btnOrder" disabled class="w-full h-16 rounded-2xl bg-green-500 text-white font-bold text-lg shadow-lg shadow-green-100 opacity-50 cursor-not-allowed transition-all">
+                    🛒 Pedir por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WEB_APP_URL = "TU_URL_DE_APPS_SCRIPT_AQUI"; 
+        const MI_WHATSAPP = "593XXXXXXXXX"; // <-- PON TU NÚMERO AQUÍ
+
+        // --- LÓGICA DE IMPRESIÓN ---
+        const fileInput = document.getElementById('fileInput');
+        const btnPrint = document.getElementById('btnPrint');
+        let selectedFile = null;
+
+        fileInput.addEventListener('change', (e) => {
+            selectedFile = e.target.files[0];
+            if (selectedFile) {
+                document.getElementById('uploadText').innerText = "📄 " + selectedFile.name;
+                btnPrint.disabled = false;
+                btnPrint.classList.replace('bg-slate-300', 'bg-blue-600');
+            }
+        });
+
+        btnPrint.onclick = async () => {
+            btnPrint.disabled = true;
+            btnPrint.innerText = "Enviando...";
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const base64Data = e.target.result.split(',')[1];
+                await fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ fileData: base64Data, fileName: selectedFile.name, mimeType: selectedFile.type })});
+                alert("¡Enviado a impresora!");
+                location.reload();
+            };
+            reader.readAsDataURL(selectedFile);
+        };
+
+        // --- LÓGICA DE CARRITO ---
+        const cart = {
+            cargador: { name: "Cargador Celular", price: 10.00, qty: 0 },
+            esfero: { name: "Esfero Azul/Negro", price: 0.50, qty: 0 },
+            sobre: { name: "Sobre Manila", price: 0.25, qty: 0 },
+            carpeta: { name: "Carpeta de Cartón", price: 0.50, qty: 0 }
+        };
+
+        function changeQty(id, delta) {
+            cart[id].qty = Math.max(0, cart[id].qty + delta);
+            document.getElementById(`qty-${id}`).innerText = cart[id].qty;
+            updateTotal();
+        }
+
+        function updateTotal() {
+            let total = 0;
+            let hasItems = false;
+            for (const key in cart) {
+                total += cart[key].price * cart[key].qty;
+                if (cart[key].qty > 0) hasItems = true;
+            }
+            document.getElementById('totalPrice').innerText = "$" + total.toFixed(2);
+            const btnOrder = document.getElementById('btnOrder');
+            btnOrder.disabled = !hasItems;
+            btnOrder.style.opacity = hasItems ? "1" : "0.5";
+            btnOrder.style.cursor = hasItems ? "pointer" : "not-allowed";
+        }
+
+        function sendOrder() {
+            let mensaje = "Hola Copias %26 Mas! Quisiera pedir lo siguiente:%0A%0A";
+            let total = 0;
+            for (const key in cart) {
+                if (cart[key].qty > 0) {
+                    mensaje += `- ${cart[key].qty}x ${cart[key].name} ($${(cart[key].price * cart[key].qty).toFixed(2)})%0A`;
+                    total += cart[key].price * cart[key].qty;
+                }
+            }
+            mensaje += `%0A*Total: $${total.toFixed(2)}*%0APago al retirar.`;
+            window.open(`https://wa.me/${MI_WHATSAPP}?text=${mensaje}`, '_blank');
+        }
+    </script>
+</body>
+</html>
